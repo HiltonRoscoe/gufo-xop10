@@ -1,0 +1,182 @@
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xop#packaging-cq> a owl:Ontology ;
+    dc:title "gUFO-XOP 1.0 packaging competency questions"@en ;
+    rdfs:comment "Positive counts for the example package, the Include item, and the two classifying types. Negatives are inconsistency probes or disjointness. No expected count of 0."@en .
+
+xop:cq-include-is-element a cq:Question ;
+    cq:id "include-is-element-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xop: <https://hiltonroscoe.com/ns/gufo/xop#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        SELECT ?item WHERE {
+            ?item a infoset:ElementInformationItem .
+            FILTER (?item = xop:exampleInclude)
+        }
+        """ .
+
+xop:cq-package-is-package a cq:Question ;
+    cq:id "example-is-xop-package" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xop: <https://hiltonroscoe.com/ns/gufo/xop#>
+        SELECT ?package WHERE {
+            ?package a xop:XopPackage .
+            FILTER (?package = xop:examplePackage)
+        }
+        """ .
+
+xop:cq-defines-language a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xop: <https://hiltonroscoe.com/ns/gufo/xop#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?language WHERE {
+            xop:recommendation a markup:Recommendation ;
+                markup:defines ?language .
+            ?language a xop:XopLanguage .
+        }
+        """ .
+
+xop:cq-categorizes a cq:Question ;
+    cq:id "mechanism-categorizes-package" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xop: <https://hiltonroscoe.com/ns/gufo/xop#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?type WHERE {
+            ?type a gufo:Type ;
+                gufo:categorizes xop:XopPackage .
+            xop:MimeMultipartRelatedPackage a ?type ;
+                rdfs:subClassOf xop:XopPackage .
+        }
+        """ .
+
+xop:cq-media-type a cq:Question ;
+    cq:id "media-type-categorizes-serialization" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xop: <https://hiltonroscoe.com/ns/gufo/xop#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?type WHERE {
+            ?type a gufo:Type ;
+                gufo:categorizes xop:XopDocument .
+            xop:ApplicationXopXml a ?type ;
+                rdfs:subClassOf xop:XopDocument .
+        }
+        """ .
+
+xop:cq-aligns a cq:Question ;
+    cq:id "serialization-aligns-with-xml-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xop: <https://hiltonroscoe.com/ns/gufo/xop#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?document WHERE {
+            ?document markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+            FILTER (?document = xop:XopDocument)
+        }
+        """ .
+
+xop:cq-original-include a cq:Question ;
+    cq:id "original-infoset-excludes-include" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        infoset:containsItem a owl:ObjectProperty .
+        xop:exampleOriginal infoset:containsItem xop:exampleInclude .
+        """ .
+
+xop:cq-optimizable-child a cq:Question ;
+    cq:id "optimizable-child-is-not-include" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        infoset:hasChild a owl:ObjectProperty .
+        xop:examplePhoto infoset:hasChild xop:exampleInclude .
+        """ .
+
+xop:cq-serialization-not-document-item a cq:Question ;
+    cq:id "serialization-is-not-document-item" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        xop:exampleSerialization a infoset:DocumentInformationItem .
+        """ .
+
+xop:cq-include-not-href a cq:Question ;
+    cq:id "include-is-not-href" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+        xop:exampleInclude a xop:HrefAttributeInformationItem .
+        """ .
+
+xop:cq-package-not-infoset a cq:Question ;
+    cq:id "package-is-not-infoset" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+        xop:examplePackage a xop:XopInfoset .
+        """ .
+
+xop:cq-disjoint-include-href a cq:Question ;
+    cq:id "include-disjoint-href" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xop:IncludeElementInformationItem ;
+    cq:right xop:HrefAttributeInformationItem .
+
+xop:cq-disjoint-include-character a cq:Question ;
+    cq:id "include-disjoint-character" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xop:IncludeElementInformationItem ;
+    cq:right infoset:CharacterInformationItem .
+
+xop:cq-disjoint-document-item a cq:Question ;
+    cq:id "serialization-disjoint-document-item" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xop:XopDocument ;
+    cq:right infoset:DocumentInformationItem .
+
+xop:cq-disjoint-package-infoset a cq:Question ;
+    cq:id "package-disjoint-xop-infoset" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xop:XopPackage ;
+    cq:right xop:XopInfoset .

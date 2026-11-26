@@ -1,0 +1,201 @@
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xop#clauses> a owl:Ontology ;
+    dc:title "gUFO-XOP 1.0 clause manifest"@en ;
+    rdfs:comment "Section ids from the pinned recommendation. A section that states a requirement is a leaf even when it has subsections. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xop:Clause-title a cov:Clause ;
+    cov:clauseNumber "xml-binary-optimized-packaging" ;
+    cov:clauseTitle "XML-binary Optimized Packaging" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-date a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-25-january-2005" ;
+    cov:clauseTitle "W3C Recommendation 25 January 2005" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-status a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of this Document" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-toc a cov:Clause ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:clauseTitle "Table of Contents" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-appendices a cov:Clause ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseTitle "1 Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-1-1 a cov:Clause ;
+    cov:clauseNumber "1-1-terminology" ;
+    cov:clauseTitle "1.1 Terminology" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-1-2 a cov:Clause ;
+    cov:clauseNumber "1-2-example" ;
+    cov:clauseTitle "1.2 Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-1-3 a cov:Clause ;
+    cov:clauseNumber "xop_package_svg_sample" ;
+    cov:clauseTitle "1.3 Notational Conventions" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-2 a cov:Clause ;
+    cov:clauseNumber "tabnsprefixes" ;
+    cov:clauseTitle "2 XOP Infoset Constructs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2-1-xop-include-element-information-item" ;
+    cov:clauseTitle "2.1 xop:Include element information item" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2-2-href-attribute-information-item" ;
+    cov:clauseTitle "2.2 href attribute information item" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3-xop-processing-model" ;
+    cov:clauseTitle "3 XOP Processing Model" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3-1-creating-xop-packages" ;
+    cov:clauseTitle "3.1 Creating XOP Packages" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3-2-interpreting-xop-packages" ;
+    cov:clauseTitle "3.2 Interpreting XOP Packages" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4-xop-packages" ;
+    cov:clauseTitle "4 XOP Packages" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    cov:clauseTitle "4.1 MIME Multipart/Related XOP Packages" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5-identifying-xop-documents" ;
+    cov:clauseTitle "5 Identifying XOP Documents" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-5-1 a cov:Clause ;
+    cov:clauseNumber "5-1-registration" ;
+    cov:clauseTitle "5.1 Registration" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6-security-considerations" ;
+    cov:clauseTitle "6 Security Considerations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-6-1 a cov:Clause ;
+    cov:clauseNumber "6-1-xop-package-integrity" ;
+    cov:clauseTitle "6.1 XOP Package Integrity" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-6-2 a cov:Clause ;
+    cov:clauseNumber "6-2-xop-package-confidentiality" ;
+    cov:clauseTitle "6.2 XOP Package Confidentiality" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-a a cov:Clause ;
+    cov:clauseNumber "a-relationship-to-other-specifications" ;
+    cov:clauseTitle "A Relationship to other specifications" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-a-1 a cov:Clause ;
+    cov:clauseNumber "a-1-dependencies" ;
+    cov:clauseTitle "A.1 Dependencies" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-a-2 a cov:Clause ;
+    cov:clauseNumber "a-2-payload" ;
+    cov:clauseTitle "A.2 Payload" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-a-3 a cov:Clause ;
+    cov:clauseNumber "a-3-extension" ;
+    cov:clauseTitle "A.3 Extension" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-a-4 a cov:Clause ;
+    cov:clauseNumber "a-4-requirements" ;
+    cov:clauseTitle "A.4 Requirements" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-b a cov:Clause ;
+    cov:clauseNumber "b-references" ;
+    cov:clauseTitle "B References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-b-1 a cov:Clause ;
+    cov:clauseNumber "b-1-normative-references" ;
+    cov:clauseTitle "B.1 Normative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-b-2 a cov:Clause ;
+    cov:clauseNumber "RFC2732" ;
+    cov:clauseTitle "B.2 Informative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xop:Clause-ack a cov:Clause ;
+    cov:clauseNumber "W3C.soap-part2" ;
+    cov:clauseTitle "C Acknowledgements (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
