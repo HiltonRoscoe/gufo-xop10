@@ -154,12 +154,12 @@ xop:normalizedValue a owl:DatatypeProperty , owl:FunctionalProperty ;
     cov:clauseNumber "2-2-href-attribute-information-item" .
 
 xop:hasHref a owl:ObjectProperty ;
-    rdfs:subPropertyOf infoset:hasChild ;
     rdfs:domain xop:IncludeElementInformationItem ;
     rdfs:range xop:HrefAttributeInformationItem ;
     rdfs:label "has href"@en ;
     skos:definition "Relates an Include element information item to its one href attribute information item."@en ;
-    cov:clauseNumber "2-1-xop-include-element-information-item" .
+    cov:clauseNumber "2-1-xop-include-element-information-item" ;
+    rdfs:comment "The href is an attribute information item of Include. The information set ontology states no property for that attribute list whose axiom holds of this href. This property is not a subproperty of infoset:hasChild."@en .
 
 xop:OptimizableElement a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf infoset:ElementInformationItem ;
@@ -307,7 +307,7 @@ xop:XopDocument a owl:Class , gufo:Kind ;
     rdfs:label "XOP serialization"@en ;
     skos:definition "A serialization of a XOP infoset in a recommendation-level XML edition. It is the content of the root part."@en ;
     cov:clauseNumber "5-identifying-xop-documents" ;
-    rdfs:comment "Particular: object. Stereotype: gufo:Kind. This owner axiom is false of xml1:Document as a superclass: xml1:Document has qualified cardinality 1 of xml1:hasDocumentType on xml1:DocumentType. A XOP serialization is not required to carry a document type. The cited XML edition is an alternative, so the Fifth Edition ontology is not imported."@en .
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The cited edition is XML 1.0 Third Edition or XML 1.1 and the modeled edition is the Fifth Edition of 26 November 2008, so it is not a subclass and the XML ontology is not imported."@en .
 
 xop:XopMediaType a owl:Class , gufo:Type ;
     rdfs:subClassOf gufo:Type ;

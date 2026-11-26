@@ -13,9 +13,9 @@
     dc:title "gUFO-XOP 1.0 alignment"@en ;
     rdfs:comment """
         Same idea, cited edition is not the modeled edition.
-        The false axiom of xml1:Document is the qualified cardinality of one
-        xml1:hasDocumentType ranging on xml1:DocumentType. A XOP serialization
-        is not required to carry a document type.
+        The cited edition is XML 1.0 Third Edition or XML 1.1 and the modeled
+        edition is the Fifth Edition of 26 November 2008, so xop:XopDocument
+        is not a subclass and the XML ontology is not imported.
         The false axiom of xml1:Element is rdfs:subClassOf gufo:FunctionalComplex.
         An Include element information item is an abstract individual.
         The false axiom of xml1:Attribute is rdfs:subClassOf gufo:IntrinsicMode.
@@ -23,7 +23,7 @@
     """@en .
 
 xop:XopDocument markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> ;
-    rdfs:comment "This owner axiom is false: xml1:Document rdfs:subClassOf [ owl:qualifiedCardinality 1 ; owl:onProperty xml1:hasDocumentType ; owl:onClass xml1:DocumentType ]. Not a subclass."@en .
+    rdfs:comment "The cited edition is XML 1.0 Third Edition or XML 1.1 and the modeled edition is the Fifth Edition of 26 November 2008, so it is not a subclass and the XML ontology is not imported."@en .
 
 xop:IncludeElementInformationItem markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> ;
     rdfs:comment "This owner axiom is false: xml1:Element rdfs:subClassOf gufo:FunctionalComplex. Not a subclass."@en .
