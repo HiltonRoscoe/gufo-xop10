@@ -1,0 +1,51 @@
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xop#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XOP 1.0 Phase 1 competency questions"@en ;
+    rdfs:comment "Phase 1 asks only that the spine imports gUFO and markup. The absence of a domain class is a check of this module, not an open-world question. A later negative is an inconsistency probe or an asserted owl:disjointWith."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xop#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xop#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xop#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xop#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xop#cq-imports-infoset> a cq:Question ;
+    cq:id "imports-infoset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xop#> owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xop#cq-imports-items> a cq:Question ;
+    cq:id "imports-information-items" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xop#> owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#information-items> }
+        """ .
