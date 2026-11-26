@@ -1,0 +1,460 @@
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Rows from docs/clause-map.md, before the axioms.
+# Infoset: no owner axiom is false. Subclass the owner classes. Do not redeclare them.
+# XML, Namespaces, and RFC 2396: not imported and not subclassed.
+# A classifying type uses gufo:categorizes. No local classifies property.
+# Particular, then stereotype, on every class.
+
+<https://hiltonroscoe.com/ns/gufo/xop#packaging> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xop#> ;
+    dc:title "gUFO-XOP 1.0 packaging"@en ;
+    rdfs:comment """
+        Phase 2. The XOP infoset is an information set. The package is not.
+        The Include element information item is an element information item.
+        The MIME multipart/related mechanism is one packaging mechanism.
+        SOAP MTOM is not a class in this module.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language and publication
+# ---------------------------------------------------------------------------
+
+xop:XopLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XOP language"@en ;
+    skos:definition "The rule-set of XML-binary Optimized Packaging: the XOP infoset, the Include construct, and the package that serializes them."@en ;
+    cov:clauseNumber "abstract" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation is the publication. This class is the rule-set."@en .
+
+xop:recommendation a markup:Recommendation ;
+    rdfs:label "XML-binary Optimized Packaging, 25 January 2005"@en ;
+    markup:defines xop:xopLanguage ;
+    cov:clauseNumber "w3c-recommendation-25-january-2005" ;
+    rdfs:comment "The pinned recommendation. The errata amend it and are not a second edition."@en .
+
+xop:xopLanguage a xop:XopLanguage ;
+    rdfs:label "XOP 1.0"@en .
+
+xop:errata a markup:Erratum ;
+    markup:amends xop:recommendation ;
+    rdfs:label "XOP 1.0 errata"@en ;
+    rdfs:comment "The errata clarify the recommendation. Optimizable children are character information items. That clarification is the restriction on xop:OptimizableElement. The errata page is not pinned."@en .
+
+# ---------------------------------------------------------------------------
+# Three information sets. No infoset axiom is false of these classes.
+# ---------------------------------------------------------------------------
+
+xop:OriginalXmlInfoset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationSet ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty infoset:containsItem ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:complementOf xop:IncludeElementInformationItem
+        ]
+    ] ;
+    rdfs:label "original XML infoset"@en ;
+    skos:definition "An information set nominated for optimization. It contains no Include element information item in the XOP include namespace."@en ;
+    cov:clauseNumber "tabnsprefixes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false: the set is an abstract data set of information items. It is not a package."@en .
+
+xop:XopInfoset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationSet ;
+    owl:disjointWith xop:OriginalXmlInfoset ;
+    rdfs:label "XOP infoset"@en ;
+    skos:definition "A copy of an original information set in which optimized character children have been replaced by Include element information items."@en ;
+    cov:clauseNumber "1-1-terminology" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false. The copy is still an information set. It is not the package that serializes it."@en .
+
+xop:ReconstitutedXmlInfoset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationSet ;
+    owl:disjointWith xop:OriginalXmlInfoset , xop:XopInfoset ;
+    rdfs:label "reconstituted XML infoset"@en ;
+    skos:definition "An information set built back from a package by replacing each optimized Include with the canonical base64 characters of the corresponding part."@en ;
+    cov:clauseNumber "3-2-interpreting-xop-packages" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false. Reconstruction is a new information set, not the package."@en .
+
+# ---------------------------------------------------------------------------
+# Include and href. Narrowing of the information items.
+# ---------------------------------------------------------------------------
+
+xop:IncludeElementInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xop:namespaceName ;
+        owl:hasValue "http://www.w3.org/2004/08/xop/include"
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xop:localName ;
+        owl:hasValue "Include"
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xop:hasHref ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xop:HrefAttributeInformationItem
+    ] ;
+    owl:disjointWith infoset:CharacterInformationItem ;
+    rdfs:label "Include element information item"@en ;
+    skos:definition "An element information item that stands where optimized content was removed and points at the package part that carries the decoded octets."@en ;
+    cov:clauseNumber "2-1-xop-include-element-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No infoset axiom is false. This owner axiom is false of xml1:Element as a superclass: xml1:Element rdfs:subClassOf gufo:FunctionalComplex. Alignment names that axiom. The class is not a functional complex."@en .
+
+xop:HrefAttributeInformationItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xop:namespaceName ;
+        owl:hasValue ""
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xop:localName ;
+        owl:hasValue "href"
+    ] ;
+    owl:disjointWith xop:IncludeElementInformationItem ;
+    rdfs:label "href attribute information item"@en ;
+    skos:definition "The attribute information item of an Include element. Its normalized value is a cid URI that is also a lexical form of the cited anyURI datatype."@en ;
+    cov:clauseNumber "2-2-href-attribute-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No infoset axiom is false. This owner axiom is false of xml1:Attribute as a superclass: xml1:Attribute rdfs:subClassOf gufo:IntrinsicMode. RFC 2392 and the schema datatype have no ontology here, so the grammar is not restated."@en .
+
+xop:namespaceName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "namespace name"@en ;
+    skos:definition "The namespace name of an information item used by an Include construct."@en ;
+    cov:clauseNumber "2-1-xop-include-element-information-item" .
+
+xop:localName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "local name"@en ;
+    skos:definition "The local name of an information item used by an Include construct."@en ;
+    cov:clauseNumber "2-1-xop-include-element-information-item" .
+
+xop:normalizedValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xop:HrefAttributeInformationItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "normalized value"@en ;
+    skos:definition "The normalized value of an href attribute information item."@en ;
+    cov:clauseNumber "2-2-href-attribute-information-item" .
+
+xop:hasHref a owl:ObjectProperty ;
+    rdfs:subPropertyOf infoset:hasChild ;
+    rdfs:domain xop:IncludeElementInformationItem ;
+    rdfs:range xop:HrefAttributeInformationItem ;
+    rdfs:label "has href"@en ;
+    skos:definition "Relates an Include element information item to its one href attribute information item."@en ;
+    cov:clauseNumber "2-1-xop-include-element-information-item" .
+
+xop:OptimizableElement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty infoset:hasChild ;
+        owl:allValuesFrom infoset:CharacterInformationItem
+    ] ;
+    owl:disjointWith xop:IncludeElementInformationItem ;
+    rdfs:label "optimizable element"@en ;
+    skos:definition "An element information item whose children are character information items in the canonical lexical form of the cited base64Binary datatype, with no whitespace around that content."@en ;
+    cov:clauseNumber "3-1-creating-xop-packages" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No infoset axiom is false. The schema datatype has no ontology here. The erratum clarifies that the children are only character information items."@en .
+
+xop:SemanticExtension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    owl:disjointWith xop:IncludeElementInformationItem , xop:OptimizableElement ;
+    rdfs:label "semantic extension element"@en ;
+    skos:definition "An element information item in a namespace other than the XOP include namespace. A change to Include semantics is this element, not an Include."@en ;
+    cov:clauseNumber "a-3-extension" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No infoset axiom is false. The new namespace is the identity of this class. It is disjoint with Include."@en .
+
+xop:IgnoredExtensionAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    owl:disjointWith xop:HrefAttributeInformationItem ;
+    rdfs:label "ignored extension attribute"@en ;
+    skos:definition "A namespace-qualified attribute information item on an Include element that does not change Include processing and is ignored when it is not recognized."@en ;
+    cov:clauseNumber "2-1-xop-include-element-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No infoset axiom is false. The attribute is not the href."@en .
+
+xop:referencesPart a owl:ObjectProperty ;
+    rdfs:domain xop:HrefAttributeInformationItem ;
+    rdfs:range xop:OptimizedPart ;
+    rdfs:label "references part"@en ;
+    skos:definition "Relates an href attribute information item to the package part whose content identifier matches that href."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    rdfs:comment "The cid grammar is RFC 2392, which has no ontology here. OWL 2 DL cannot state the string identity of the href and the content identifier, so the link is this property."@en .
+
+# ---------------------------------------------------------------------------
+# Package. A functional complex. Not an information set.
+# ---------------------------------------------------------------------------
+
+xop:XopPackage a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xop:hasRootPart ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xop:RootPart
+    ] ;
+    owl:disjointWith xop:XopInfoset , xop:OriginalXmlInfoset , xop:ReconstitutedXmlInfoset ;
+    rdfs:label "XOP package"@en ;
+    skos:definition "A package of one distinguished root part and any optimized parts. As a whole it serializes an original information set. It is not that information set."@en ;
+    cov:clauseNumber "4-xop-packages" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex of parts. This owner axiom is false of infoset:InformationSet as a superclass: an information set is an abstract data set. The package is not a subclass of it."@en .
+
+xop:PackagingMechanism a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes xop:XopPackage ;
+    owl:disjointWith xop:XopPackage ;
+    rdfs:label "packaging mechanism"@en ;
+    skos:definition "A type of package that can represent every part of the XOP processing model and can designate one root part."@en ;
+    cov:clauseNumber "4-xop-packages" ;
+    rdfs:comment "Particular: types. Stereotype: gufo:Type. It categorizes xop:XopPackage. Instances are package kinds. There is no local classifies property."@en .
+
+xop:MimeMultipartRelatedPackage a owl:Class , gufo:SubKind , xop:PackagingMechanism ;
+    rdfs:subClassOf xop:XopPackage ;
+    rdfs:label "MIME multipart/related XOP package"@en ;
+    skos:definition "A XOP package that uses the MIME multipart/related mechanism. The root part is application/xop+xml. Part order is not significant except to identify the root."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xop:PackagingMechanism. RFC 2387 has no ontology here. This class is the XOP use of that mechanism, not a model of the whole RFC."@en .
+
+xop:hasRootPart a owl:ObjectProperty ;
+    rdfs:domain xop:XopPackage ;
+    rdfs:range xop:RootPart ;
+    rdfs:label "has root part"@en ;
+    skos:definition "Relates a package to its one distinguished root part."@en ;
+    cov:clauseNumber "4-xop-packages" .
+
+xop:hasPart a owl:ObjectProperty ;
+    rdfs:domain xop:XopPackage ;
+    rdfs:range xop:PackagePart ;
+    rdfs:label "has part"@en ;
+    skos:definition "Relates a package to a part, including the root and any optimized part."@en ;
+    cov:clauseNumber "4-xop-packages" .
+
+xop:PackagePart a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xop:XopInfoset , xop:XopPackage ;
+    rdfs:label "package part"@en ;
+    skos:definition "One part of a XOP package. The root part and an optimized part are different parts."@en ;
+    cov:clauseNumber "4-xop-packages" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex. The part is not an information item."@en .
+
+xop:RootPart a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xop:PackagePart ;
+    rdfs:label "root part"@en ;
+    skos:definition "The distinguished part of a package. It carries the serialization of the XOP infoset."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The serialization uses a recommendation-level XML edition. That edition is an alternative, so this part is not a subclass of the Fifth Edition document."@en .
+
+xop:OptimizedPart a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xop:PackagePart ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xop:contentId ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    owl:disjointWith xop:RootPart ;
+    rdfs:label "optimized part"@en ;
+    skos:definition "A package part that carries decoded octets for one optimized element. It has a content identifier."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The content identifier matches the href. The cid grammar is not restated."@en .
+
+xop:contentId a owl:DatatypeProperty ;
+    rdfs:domain xop:OptimizedPart ;
+    rdfs:range xsd:string ;
+    rdfs:label "content identifier"@en ;
+    skos:definition "The content identifier of an optimized part, corresponding to a cid href."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" .
+
+xop:OptimizedContent a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith infoset:InformationItem , xop:XopInfoset , xop:XopDocument ;
+    rdfs:label "optimized content"@en ;
+    skos:definition "The decoded octets removed from an original information set and carried by an optimized part."@en ;
+    cov:clauseNumber "1-1-terminology" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex of octets. It is not a character information item: that item is one abstract character, and these octets are the decoded body."@en .
+
+xop:carriesContent a owl:ObjectProperty ;
+    rdfs:domain xop:OptimizedPart ;
+    rdfs:range xop:OptimizedContent ;
+    rdfs:label "carries content"@en ;
+    skos:definition "Relates an optimized part to the octets it carries."@en ;
+    cov:clauseNumber "1-1-terminology" .
+
+# ---------------------------------------------------------------------------
+# The serialization. Not a document information item. Not a Fifth Edition document.
+# ---------------------------------------------------------------------------
+
+xop:XopDocument a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xop:XopPackage , xop:XopInfoset , infoset:DocumentInformationItem ,
+                    infoset:InformationItem ;
+    rdfs:label "XOP serialization"@en ;
+    skos:definition "A serialization of a XOP infoset in a recommendation-level XML edition. It is the content of the root part."@en ;
+    cov:clauseNumber "5-identifying-xop-documents" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. This owner axiom is false of xml1:Document as a superclass: xml1:Document has qualified cardinality 1 of xml1:hasDocumentType on xml1:DocumentType. A XOP serialization is not required to carry a document type. The cited XML edition is an alternative, so the Fifth Edition ontology is not imported."@en .
+
+xop:XopMediaType a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes xop:XopDocument ;
+    owl:disjointWith xop:XopDocument ;
+    rdfs:label "XOP media type"@en ;
+    skos:definition "A type of serialization identified as a XOP document in a MIME-like system."@en ;
+    cov:clauseNumber "5-identifying-xop-documents" ;
+    rdfs:comment "Particular: types. Stereotype: gufo:Type. It categorizes xop:XopDocument. There is no local classifies property."@en .
+
+xop:ApplicationXopXml a owl:Class , gufo:SubKind , xop:XopMediaType ;
+    rdfs:subClassOf xop:XopDocument ;
+    rdfs:label "application/xop+xml"@en ;
+    skos:definition "The serialization identified by the media type application/xop+xml, with a required type parameter for the content type of the XML serialization."@en ;
+    cov:clauseNumber "5-1-registration" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Also an instance of xop:XopMediaType. RFC 3023 has no ontology here. Charset, fragment identifiers, and base URI from that RFC are not restated."@en .
+
+xop:serializes a owl:ObjectProperty ;
+    rdfs:domain xop:XopDocument ;
+    rdfs:range xop:XopInfoset ;
+    rdfs:label "serializes"@en ;
+    skos:definition "Relates a XOP serialization to the XOP infoset it encodes."@en ;
+    cov:clauseNumber "1-1-terminology" .
+
+xop:carriesDocument a owl:ObjectProperty ;
+    rdfs:domain xop:RootPart ;
+    rdfs:range xop:XopDocument ;
+    rdfs:label "carries serialization"@en ;
+    skos:definition "Relates the root part to the serialization it carries."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" .
+
+# ---------------------------------------------------------------------------
+# Parameters are qualities.
+# ---------------------------------------------------------------------------
+
+xop:PackageParameter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "package parameter"@en ;
+    skos:definition "A named parameter borne by a serialization or by a MIME package."@en ;
+    cov:clauseNumber "5-1-registration" ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The value uses xop:parameterValue, a subproperty of gufo:hasQualityValue."@en .
+
+xop:parameterValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xop:PackageParameter ;
+    rdfs:range xsd:string ;
+    rdfs:label "parameter value"@en ;
+    skos:definition "The literal value of a package parameter."@en ;
+    cov:clauseNumber "5-1-registration" .
+
+xop:ContentTypeParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xop:PackageParameter ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xop:XopDocument
+    ] ;
+    rdfs:label "type parameter"@en ;
+    skos:definition "The required type parameter of application/xop+xml. It carries the content type of the XML serialization."@en ;
+    cov:clauseNumber "5-1-registration" ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:SubKind. It inheres in the serialization."@en .
+
+xop:StartInfoParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xop:PackageParameter ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xop:MimeMultipartRelatedPackage
+    ] ;
+    owl:disjointWith xop:ContentTypeParameter ;
+    rdfs:label "start-info parameter"@en ;
+    skos:definition "The start-info parameter of a multipart/related XOP package. It repeats the content type of the root serialization."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:SubKind. It inheres in the MIME package, not in the serialization."@en .
+
+# ---------------------------------------------------------------------------
+# Constraints. Abstract individuals. Not procedures.
+# ---------------------------------------------------------------------------
+
+xop:CanonicalBase64Constraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "canonical base64 constraint"@en ;
+    skos:definition "The rule that optimized characters are the canonical lexical form of the cited base64Binary datatype and contain no surrounding whitespace."@en ;
+    cov:clauseNumber "a-2-payload" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. XML Schema Datatypes Second Edition has no ontology here. The lexical space is not restated."@en .
+
+xop:XmlDeclarationParseConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "XML declaration parse constraint"@en ;
+    skos:definition "The rule that the root part is parsed at the XML level named by its declaration, and at the cited XML 1.0 Third Edition when the declaration is absent."@en ;
+    cov:clauseNumber "3-2-interpreting-xop-packages" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The cited level is the Third Edition or XML 1.1. The Fifth Edition ontology is not imported and this constraint is not a subclass of its document."@en .
+
+xop:PartOrderIsInsignificant a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "part order is insignificant"@en ;
+    skos:definition "The rule that MIME part order does not affect XOP processing except when the packaging mechanism uses it to find the root."@en ;
+    cov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. OWL 2 DL cannot state a sequence in order to say that the sequence does not matter, so the rule is this constraint."@en .
+
+xop:HostFormatObligation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "host format obligation"@en ;
+    skos:definition "The rule that a format which uses XOP names the permissible XML editions, the permissible Namespaces editions, and at least one packaging mechanism, and says how that mechanism is used."@en ;
+    cov:clauseNumber "a-1-dependencies" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The obligation is on a using format. It does not import that format's ontology."@en .
+
+xop:ForeignExtensionPreservesSemantics a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "foreign extension preserves Include semantics"@en ;
+    skos:definition "The rule that an unrecognized namespace-qualified attribute or child of Include does not change Include processing."@en ;
+    cov:clauseNumber "2-1-xop-include-element-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The foreign item is not an Include and not the href."@en .
+
+xop:CidLexicalObligation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "cid lexical obligation"@en ;
+    skos:definition "The rule that an href normalized value is a cid URI and a lexical form of the cited anyURI datatype."@en ;
+    cov:clauseNumber "2-2-href-attribute-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. RFC 2392 and XML Schema Datatypes Second Edition have no ontology here. OWL 2 DL cannot state those grammars."@en .
+
+xop:ContentTypeReflection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "content type reflection"@en ;
+    skos:definition "The guidance that a content-type attribute from the cited media-type note should be reflected in the metadata of the optimized part."@en ;
+    cov:clauseNumber "3-1-creating-xop-packages" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The media-type note has no ontology here. This constraint does not declare that note's attribute."@en .
+
+xop:OptimizationSkippedOnFailure a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "optimization skipped on failure"@en ;
+    skos:definition "The guidance that content which cannot be encoded is left in the original information set as if it had not been nominated."@en ;
+    cov:clauseNumber "3-1-creating-xop-packages" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The failure path does not invent a second infoset class."@en .
+
+xop:InfosetSignatureDoesNotCoverPackaging a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "infoset signature does not cover packaging"@en ;
+    skos:definition "The limitation that a signature over the reconstituted information set does not by itself protect non-root part order or other packaging metadata."@en ;
+    cov:clauseNumber "6-1-xop-package-integrity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. XML Signature has no ontology here. This constraint does not declare a signature class."@en .
+
+xop:PackageConfidentiality a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "package confidentiality"@en ;
+    skos:definition "The limitation that confidentiality of a package is obtained by transforming it to an information set and applying the cited encryption technique. Cipher data that is canonical base64 may itself be optimized."@en ;
+    cov:clauseNumber "6-2-xop-package-confidentiality" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. XML Encryption has no ontology here. No cipher-data class is declared."@en .

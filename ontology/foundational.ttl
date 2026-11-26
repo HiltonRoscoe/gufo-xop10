@@ -1,0 +1,57 @@
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any domain axiom. The clause map is docs/clause-map.md.
+#
+# Information set. B.1 names XML Information Set (Second Edition), 04 Feb 2004.
+# The undated latest-version address is the link beside that dated entry.
+# gufo-infoset 79df01ee3c2f90f9bda295dac64bb0a4145d7ff6 models
+# XML Information Set (Second Edition), 4 February 2004.
+# The strings name the same document, the same edition, and the same date.
+# The entry is not an implementation-defined alternative.
+# No owner axiom is false of an original infoset, a XOP infoset, a reconstituted
+# infoset, an Include element information item, or an href attribute information item.
+# T5. This spine imports the infoset ontology and the information-items module.
+# Those classes stay in that namespace.
+#
+# XML. The document may be serialized with XML 1.0 (Third Edition), 4 February 2004,
+# or XML 1.1, 4 February 2004. gUFO-XML models the Fifth Edition, 26 November 2008.
+# T2. Not an import. Not a subclass. The false axiom is named in ontology/alignment.ttl.
+#
+# Namespaces. Any recommendation-level edition: 14 January 1999, or Namespaces 1.1,
+# 4 February 2004. gUFO-XMLNS models the Third Edition, 8 December 2009.
+# T2. Not an import. Not a subclass.
+#
+# RFC 2396, August 1998, as amended by RFC 2732, is not RFC 3986, January 2005.
+# T2. Not an import. No URI class is declared.
+#
+# XML Schema, the media-type note, the MIME and URI RFCs, and SOAP MTOM have no
+# owner repository here. T4. SOAP MTOM is not this ontology.
+# XDM, the function library, serialization, and the grove are not this specification.
+
+<https://hiltonroscoe.com/ns/gufo/xop#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ;
+    dc:title "gUFO-XOP 1.0 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for XML-binary Optimized Packaging, W3C Recommendation
+        25 January 2005. Domain classes are in ontology/packaging.ttl.
+        This module does not import the citation vocabulary.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xop:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xop:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

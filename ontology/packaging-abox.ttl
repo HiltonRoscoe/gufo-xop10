@@ -1,0 +1,75 @@
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xop#packaging-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xop#> ;
+    dc:title "gUFO-XOP 1.0 examples"@en ;
+    rdfs:comment "One original infoset, the XOP infoset built from it, and one multipart/related package. The example is not a SOAP envelope."@en .
+
+xop:exampleOriginal a xop:OriginalXmlInfoset ;
+    rdfs:label "example original infoset"@en ;
+    infoset:containsItem xop:examplePhoto .
+
+xop:examplePhoto a xop:OptimizableElement ;
+    rdfs:label "example photo element"@en ;
+    infoset:hasChild xop:examplePhotoCharacters .
+
+xop:examplePhotoCharacters a infoset:CharacterInformationItem ;
+    rdfs:label "example canonical base64 characters"@en .
+
+xop:exampleXopInfoset a xop:XopInfoset ;
+    rdfs:label "example XOP infoset"@en ;
+    infoset:containsItem xop:examplePhotoInPackage .
+
+xop:examplePhotoInPackage a infoset:ElementInformationItem ;
+    rdfs:label "example photo element after optimization"@en ;
+    infoset:hasChild xop:exampleInclude .
+
+xop:exampleInclude a xop:IncludeElementInformationItem ;
+    rdfs:label "example Include element information item"@en ;
+    xop:namespaceName "http://www.w3.org/2004/08/xop/include" ;
+    xop:localName "Include" ;
+    xop:hasHref xop:exampleHref .
+
+xop:exampleHref a xop:HrefAttributeInformationItem ;
+    rdfs:label "example href attribute information item"@en ;
+    xop:namespaceName "" ;
+    xop:localName "href" ;
+    xop:normalizedValue "cid:photo@example.org" ;
+    xop:referencesPart xop:exampleBinary .
+
+xop:examplePackage a xop:MimeMultipartRelatedPackage ;
+    rdfs:label "example multipart/related package"@en ;
+    xop:hasRootPart xop:exampleRoot ;
+    xop:hasPart xop:exampleRoot ;
+    xop:hasPart xop:exampleBinary .
+
+xop:exampleRoot a xop:RootPart ;
+    rdfs:label "example root part"@en ;
+    xop:carriesDocument xop:exampleSerialization .
+
+xop:exampleSerialization a xop:ApplicationXopXml ;
+    rdfs:label "example application/xop+xml serialization"@en ;
+    xop:serializes xop:exampleXopInfoset .
+
+xop:exampleTypeParameter a xop:ContentTypeParameter ;
+    rdfs:label "example type parameter"@en ;
+    gufo:inheresIn xop:exampleSerialization ;
+    xop:parameterValue "text/xml" .
+
+xop:exampleStartInfo a xop:StartInfoParameter ;
+    rdfs:label "example start-info parameter"@en ;
+    gufo:inheresIn xop:examplePackage ;
+    xop:parameterValue "text/xml" .
+
+xop:exampleBinary a xop:OptimizedPart ;
+    rdfs:label "example optimized part"@en ;
+    xop:contentId "photo@example.org" ;
+    xop:carriesContent xop:exampleOctets .
+
+xop:exampleOctets a xop:OptimizedContent ;
+    rdfs:label "example decoded octets"@en .
