@@ -1,0 +1,84 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+
+# Reconstitution of an infoset from a XOP package. Not part of the reasoned ontology.
+# The packaging module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xop#interpret-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XOP 1.0 interpret-package Event-B coverage"@en ;
+    rdfs:comment "Sentences of eventb/interpret-package/. The development does not import the packaging module."@en .
+
+xop:EventB-interpret-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XopInterpret.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: received before interpretation, reconstituted after. Phase is machine state for that pair. It is not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "interpret phase Event-B coverage"@en .
+
+xop:EventB-interpret-package a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "context" ;
+    ebcov:subject xop:XopPackage ;
+    ebcov:rodinComponent "XopInterpret.buc" ;
+    ebcov:rodinElement "XopPackage" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopPackage; class: Transition; claim: interpretation takes a package. The set is that class. The package stays distinct from the reconstituted infoset."@en ;
+    rdfs:label "interpret package carrier Event-B coverage"@en .
+
+xop:EventB-interpret-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "context" ;
+    ebcov:subject xop:ReconstitutedXmlInfoset ;
+    ebcov:rodinComponent "XopInterpret.buc" ;
+    ebcov:rodinElement "ReconstitutedXmlInfoset" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#ReconstitutedXmlInfoset; class: Transition; claim: interpretation names the reconstituted infoset it produces. The set is that class. It stays distinct from the original infoset, the XOP infoset, and the package."@en ;
+    rdfs:label "reconstituted infoset carrier Event-B coverage"@en .
+
+xop:EventB-interpret a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "machine" ;
+    ebcov:subject xop:ReconstitutedXmlInfoset ;
+    ebcov:rodinComponent "InterpretPackage.bum" ;
+    ebcov:rodinElement "interpret" ;
+    ebcov:guard "phase=received" ;
+    ebcov:guard "pkg∈XopPackage" ;
+    ebcov:guard "result∈ReconstitutedXmlInfoset" ;
+    ebcov:action "phase ≔ reconstituted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#ReconstitutedXmlInfoset; class: Transition; claim: phase=received, with a package and a reconstituted infoset, before; phase=reconstituted after. Clause 3.2 builds that infoset from a package prepared by clause 3.1. Replacing each Include with character items is another sentence. The XML recommendation level of the parse is another sentence."@en ;
+    rdfs:label "interpret event Event-B coverage"@en .
+
+xop:EventB-interpret-rebuilt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xop:ReconstitutedXmlInfoset ;
+    ebcov:rodinComponent "InterpretPackage_rebuilt.bum" ;
+    ebcov:rodinElement "interpret" ;
+    ebcov:refines "interpret" ;
+    ebcov:guard "phase=received" ;
+    ebcov:guard "pkg∈XopPackage" ;
+    ebcov:guard "result∈ReconstitutedXmlInfoset" ;
+    ebcov:action "phase ≔ reconstituted" ;
+    ebcov:action "rebuilt ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#ReconstitutedXmlInfoset; class: Transition; claim: phase=received before; phase=reconstituted and rebuilt=TRUE after. The concrete event refines interpret and adds the flag. The reconstituted infoset stays distinct from the package."@en ;
+    rdfs:label "interpret refinement Event-B coverage"@en .
+
+xop:EventB-interpret-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xop:ReconstitutedXmlInfoset ;
+    ebcov:rodinComponent "InterpretPackage_rebuilt.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#ReconstitutedXmlInfoset; class: Transition; claim: phase=reconstituted exactly when rebuilt=TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "interpret gluing invariant"@en .
+
+xop:EventB-interpret-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InterpretPackage_rebuilt.bum" ;
+    ebcov:rodinElement "rebuilt" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the flag records that interpretation has produced the reconstituted infoset. It is machine state, not a second infoset class and not a package."@en ;
+    rdfs:label "interpret flag Event-B coverage"@en .

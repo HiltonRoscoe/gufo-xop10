@@ -1,0 +1,27 @@
+machine InterpretPackage /* Abstract machine for clause 3.2. Interpretation is enabled from a XOP package and ends with a reconstituted infoset. Replacing an Include with character items is another sentence. */
+
+sees XopInterpret
+
+variables
+  phase /* Whether interpretation has produced the reconstituted infoset. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ received
+  end
+
+  event interpret /* Enabled while interpretation has not run, from a package, and names the reconstituted infoset it produces. */
+  any pkg result
+  where
+  @grd_phase phase=received
+  @grd_pkg pkg∈XopPackage
+  @grd_result result∈ReconstitutedXmlInfoset
+  then
+  @act_phase phase ≔ reconstituted
+  end
+
+end

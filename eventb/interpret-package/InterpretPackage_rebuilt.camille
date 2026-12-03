@@ -1,0 +1,35 @@
+machine InterpretPackage_rebuilt /* Superposition refinement. phase is retained. rebuilt is new. interpret refines interpret. The gluing invariant is phase = reconstituted exactly when rebuilt is TRUE. */
+
+refines InterpretPackage
+
+sees XopInterpret
+
+variables
+  phase /* Retained from InterpretPackage. */
+  rebuilt /* Machine view that interpretation has produced the reconstituted infoset. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_rebuilt rebuilt∈BOOL
+  @glue phase=reconstituted⇔rebuilt=TRUE /* Gluing invariant. The infoset has been reconstituted exactly when the flag is set. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ received
+  @init_rebuilt rebuilt ≔ FALSE
+  end
+
+  event interpret /* Same guards as the abstract interpret. Sets the flag as the infoset is reconstituted. */
+  refines interpret
+  any pkg result
+  where
+  @grd_phase phase=received
+  @grd_pkg pkg∈XopPackage
+  @grd_result result∈ReconstitutedXmlInfoset
+  then
+  @act_phase phase ≔ reconstituted
+  @act_rebuilt rebuilt ≔ TRUE
+  end
+
+end

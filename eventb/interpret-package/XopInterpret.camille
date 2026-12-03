@@ -1,0 +1,15 @@
+context XopInterpret /* Shallow carriers for reconstituting an infoset. XopPackage is xop:XopPackage. ReconstitutedXmlInfoset is xop:ReconstitutedXmlInfoset. Phase is machine state for a received package and a reconstituted infoset. The packaging module does not import this file. */
+
+sets
+  XopPackage /* Individuals of xop:XopPackage. */
+  ReconstitutedXmlInfoset /* Individuals of xop:ReconstitutedXmlInfoset. The reconstituted infoset stays distinct from the package and from the original. */
+  Phase /* Received or reconstituted. Not an OWL class. */
+
+constants
+  received
+  reconstituted
+
+axioms
+  @phases partition(Phase,{received},{reconstituted}) /* A received package is distinct from one that has been reconstituted. */
+
+end
