@@ -1,0 +1,234 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+
+# Sentences of XOP 1.0 that are not events of the two developments.
+# Not part of the reasoned ontology. Does not import the packaging module.
+# Markup has no Event-B model. The information set has no Event-B model.
+# Neither is restated here. An information item is a carrier only when the
+# packaging closure imports it and the sentence names that class.
+
+<https://hiltonroscoe.com/ns/gufo/xop#obligations-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XOP 1.0 Event-B obligations"@en ;
+    rdfs:comment "Recorded and left-in-owl sentences. The machines are the other registries."@en .
+
+xop:EventB-no-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "status-of-this-document" ;
+    ebcov:clauseNumber "table-of-contents" ;
+    ebcov:clauseNumber "appendices" ;
+    ebcov:clauseNumber "1-introduction" ;
+    ebcov:clauseNumber "xop_package_svg_sample" ;
+    ebcov:clauseNumber "3-xop-processing-model" ;
+    ebcov:clauseNumber "6-security-considerations" ;
+    ebcov:clauseNumber "a-relationship-to-other-specifications" ;
+    ebcov:clauseNumber "a-4-requirements" ;
+    ebcov:clauseNumber "b-references" ;
+    ebcov:clauseNumber "b-1-normative-references" ;
+    ebcov:clauseNumber "RFC2732" ;
+    ebcov:clauseNumber "W3C.soap-part2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The leaf addresses no term, and no class declared in https://hiltonroscoe.com/ns/gufo/xop# or in https://hiltonroscoe.com/ns/gufo/xop#packaging carries the clause number, so the closure document is not chosen. The procedure stops before a carrier is taken from either document. The status section, the contents list, the appendices heading, the security heading, the appendix heading, the requirements note, and the bibliographies name no event. Section 1.3 only points the keywords at RFC 2119 and says a namespace prefix is arbitrary. The introduction states a one-to-one correspondence and also allows direct octets or a computed base64 form without choosing, and that passage is not given a carrier. Section 3 says the result equals the steps done separately and in order, and that passage is not given a carrier. Creation and interpretation are reached from the leaves that do choose the packaging document."@en ;
+    rdfs:label "no-document Event-B coverage"@en .
+
+xop:EventB-example a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-2-example" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The leaf addresses xop:examplePackage, and that individual is declared only in ontology/packaging-abox.ttl. An A-box is not a closure document. The example is one finished package, not a law about every creation."@en ;
+    rdfs:label "example Event-B coverage"@en .
+
+xop:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "xml-binary-optimized-packaging" ;
+    ebcov:clauseNumber "abstract" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:XopLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The title and the abstract name the language. The language is not a package and not a run."@en ;
+    rdfs:label "language Event-B coverage"@en .
+
+xop:EventB-recommendation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "w3c-recommendation-25-january-2005" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:recommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#recommendation; class: Classification; claim: the publication of 25 January 2005, amended by the errata. The recommendation and the erratum are present together. They have no before-state."@en ;
+    rdfs:label "recommendation Event-B coverage"@en .
+
+xop:EventB-terms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-terminology" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:XopInfoset ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopInfoset; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xop#OriginalXmlInfoset and https://hiltonroscoe.com/ns/gufo/xop#ReconstitutedXmlInfoset. Clause 1.1 names the original infoset, the optimized content, the XOP infoset, the serialization, the package, and the reconstituted infoset. Each is the class the module already declares. Optimized content is not a character information item. The serialization stays distinct from the infoset it serializes. Markup and the information set are not given a machine."@en ;
+    rdfs:label "terms Event-B coverage"@en .
+
+xop:EventB-include a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-xop-include-element-information-item" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:IncludeElementInformationItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#IncludeElementInformationItem; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xop#hasHref one href, with local name Include and the include namespace. An unrecognized namespace-qualified attribute or child does not change Include processing and is not the href. Include stays disjoint from a character information item. Those facts have no before and no after."@en ;
+    rdfs:label "include Event-B coverage"@en .
+
+xop:EventB-href a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-href-attribute-information-item" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:HrefAttributeInformationItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#HrefAttributeInformationItem; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xop#normalizedValue. The href has local name href, an empty namespace, and one owner Include. The cid and anyURI obligations stay the constraint. https://hiltonroscoe.com/ns/gufo/uri# is not imported, so a URI class is not a carrier. The normalized value is part of the attribute."@en ;
+    rdfs:label "href Event-B coverage"@en .
+
+xop:EventB-optimizable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:clauseNumber "a-2-payload" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:OptimizableElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#OptimizableElement; class: Classification; claim: the children are character information items in canonical base64 with no surrounding whitespace. The erratum and appendix A.2 state that restriction. The schema datatype has no ontology here. The class stays disjoint from Include. The shape of those co-existing characters is not a phase."@en ;
+    rdfs:label "optimizable Event-B coverage"@en .
+
+xop:EventB-replace-children a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:clauseNumber "tabnsprefixes" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:ElementInformationItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Transition; claim: character children before, and those children union an Include after. Section 2 and clause 3.1 build a copy whose optimized children are replaced by one Include, and the removed characters become the octets of a new part. The element stays an element information item and does not stay an optimizable element, because that class requires character children. Stating the after-set needs union, as in children ≔ kept ∪ {include}. com.hiltonroscoe.gufo.harness.eventb.EventBText rejects that union, so the sentence is recorded."@en ;
+    rdfs:label "replace-children Event-B coverage"@en .
+
+xop:EventB-reconstitute-children a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:ElementInformationItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Transition; claim: a sole Include child before, and the canonical base64 character items of the part after. Clause 3.2 replaces that Include with those character items. The parent stays an element information item. Stating the after-set needs union, as in children ≔ encoded ∪ {character}. com.hiltonroscoe.gufo.harness.eventb.EventBText rejects that union, so the sentence is recorded."@en ;
+    rdfs:label "reconstitute-children Event-B coverage"@en .
+
+xop:EventB-carries a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xop:RootPart ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#RootPart; class: Transition; claim: the root does not yet carry the serialization before, and it carries that serialization after. Clause 3.1 serializes the XOP infoset into the package and identifies that serialization as the root. xop:carriesDocument stays the link. Stating the new pair needs union, as in links ≔ links ∪ {root ↦ document}. com.hiltonroscoe.gufo.harness.eventb.EventBText rejects that union, so the sentence is recorded."@en ;
+    rdfs:label "carries Event-B coverage"@en .
+
+xop:EventB-version-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    ebcov:clauseNumber "5-identifying-xop-documents" ;
+    ebcov:clauseNumber "a-1-dependencies" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xop:XopDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopDocument; class: Undetermined; claim: unresolved. Serialization may use any recommendation-level XML edition and any compatible Namespaces edition. The recommendation does not choose one edition. The host obligation to name the permissible editions is a separate sentence."@en ;
+    rdfs:label "version-choice Event-B coverage"@en .
+
+xop:EventB-xml-level a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 3.2 parses the root at the XML level named by its declaration, and at XML 1.0 Third Edition when the declaration is absent. That document class is https://hiltonroscoe.com/ns/gufo/xml#, which this closure does not import. The reconstituted infoset is the interpret machine. The local serialization stays disjoint from a document information item."@en ;
+    rdfs:label "xml-level Event-B coverage"@en .
+
+xop:EventB-may-extras a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xop:XopPackage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopPackage; class: Undetermined; claim: unresolved. Additional parts may be added, and other metadata may be reflected. The recommendation allows both and does not choose either after-state."@en ;
+    rdfs:label "may-extras Event-B coverage"@en .
+
+xop:EventB-content-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A content-type attribute should be reflected in the part metadata and in the MIME Content-Type field. The media-type note of 2 November 2004 has no ontology, and the editorial note says the xmlmime URI is not final, so this closure has no single metadata after-state. The reflection constraint does not declare that attribute."@en ;
+    rdfs:label "content-type Event-B coverage"@en .
+
+xop:EventB-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:OptimizationSkippedOnFailure ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#OptimizationSkippedOnFailure; class: Classification; claim: the guidance is the constraint, and the portion stays as if it had not been nominated. That outcome is the unnominated element, not a new phase. The recommendation does not name the encoding failures. No second infoset class is added."@en ;
+    rdfs:label "skip Event-B coverage"@en .
+
+xop:EventB-beyond-scope a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-interpreting-xop-packages" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Conventions and error reporting for a package that incorrectly purports to be a XOP package are beyond this recommendation, so there is no after-state."@en ;
+    rdfs:label "beyond-scope Event-B coverage"@en .
+
+xop:EventB-package a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-xop-packages" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:XopPackage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopPackage; class: Classification; claim: cardinality one root part, and the package is a functional complex disjoint from each infoset. A packaging mechanism categorizes the package and must be able to represent every part and to designate a root. Those facts have no before and no after."@en ;
+    rdfs:label "package Event-B coverage"@en .
+
+xop:EventB-mime a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:MimeMultipartRelatedPackage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#MimeMultipartRelatedPackage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xop#XopPackage, with the root identified as application/xop+xml and start-info repeating the type parameter. The root part and an optimized part stay disjoint. start-info inheres in the package and the type parameter inheres in the serialization. RFC 2387 has no ontology here."@en ;
+    rdfs:label "mime Event-B coverage"@en .
+
+xop:EventB-part-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:PackagePart ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#PackagePart; class: Shape; claim: order of the MIME parts, insignificant except to find the root. The parts are present together. The shape is not a phase. The constraint keeps that rule."@en ;
+    rdfs:label "part-order Event-B coverage"@en .
+
+xop:EventB-content-id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-mime-multipart-related-xop-packages" ;
+    ebcov:clauseNumber "2-2-href-attribute-information-item" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:OptimizedPart ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#OptimizedPart; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xop#contentId, and https://hiltonroscoe.com/ns/gufo/xop#referencesPart links the href to that part. The Content-ID corresponds to the cid href. The string identity stays the property. RFC 2392 has no ontology here. The part and the href stay distinct individuals."@en ;
+    rdfs:label "content-id Event-B coverage"@en .
+
+xop:EventB-media-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-identifying-xop-documents" ;
+    ebcov:clauseNumber "5-1-registration" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:ApplicationXopXml ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#ApplicationXopXml; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xop#XopDocument, categorized by the media type, with the type parameter inhering in the serialization. The required type parameter carries the content type of the XML serialization. The serialization is not a document information item."@en ;
+    rdfs:label "media-type Event-B coverage"@en .
+
+xop:EventB-rfc3023 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-registration" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Charset, fragment identifiers, and base URI are defined by RFC 3023 and have no ontology in this closure, so there is no local after-state for them."@en ;
+    rdfs:label "rfc3023 Event-B coverage"@en .
+
+xop:EventB-signature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-xop-package-integrity" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:InfosetSignatureDoesNotCoverPackaging ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#InfosetSignatureDoesNotCoverPackaging; class: Classification; claim: a signature over the reconstituted infoset does not by itself protect non-root part order or other packaging metadata. The limitation is the constraint. XML Signature has no ontology here, and no signature class is declared."@en ;
+    rdfs:label "signature Event-B coverage"@en .
+
+xop:EventB-signature-future a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-xop-package-integrity" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A future transform that would digest the raw octets directly is not a determined after-state of this recommendation."@en ;
+    rdfs:label "signature-future Event-B coverage"@en .
+
+xop:EventB-confidentiality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-2-xop-package-confidentiality" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:PackageConfidentiality ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#PackageConfidentiality; class: Classification; claim: confidentiality is obtained by transforming the package to an information set and applying the cited encryption technique. The limitation is the constraint. XML Encryption has no ontology here, and no cipher-data class is declared."@en ;
+    rdfs:label "confidentiality Event-B coverage"@en .
+
+xop:EventB-cipher-future a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-2-xop-package-confidentiality" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A future transform that would encrypt the raw octets directly is not a determined after-state. Cipher data that is canonical base64 may be optimized, and that element is not a class in this closure."@en ;
+    rdfs:label "cipher-future Event-B coverage"@en .
+
+xop:EventB-host a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-1-dependencies" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:HostFormatObligation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#HostFormatObligation; class: Classification; claim: a using format names the permissible XML editions, the permissible Namespaces editions, and at least one packaging mechanism, and says how that mechanism is used. The obligation is the constraint. It does not import the using format. XOP adds no constraint on the mechanisms of those specifications."@en ;
+    rdfs:label "host Event-B coverage"@en .
+
+xop:EventB-extension a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "a-3-extension" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xop:SemanticExtension ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#SemanticExtension; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xop#IncludeElementInformationItem. A change to Include semantics is an element in another namespace, not an Include. Extensions that keep the semantics are the ignored attributes and children of clause 2.1. The underlying specifications stay unconstrained."@en ;
+    rdfs:label "extension Event-B coverage"@en .
