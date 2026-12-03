@@ -1,0 +1,35 @@
+machine CreatePackage_made /* Superposition refinement. phase is retained. made is new. create refines create. The gluing invariant is phase = packaged exactly when made is TRUE. */
+
+refines CreatePackage
+
+sees XopCreate
+
+variables
+  phase /* Retained from CreatePackage. */
+  made /* Machine view that creation has produced the package. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_made made∈BOOL
+  @glue phase=packaged⇔made=TRUE /* Gluing invariant. The package has been created exactly when the flag is set. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_made made ≔ FALSE
+  end
+
+  event create /* Same guards as the abstract create. Sets the flag as the package is created. */
+  refines create
+  any original pkg
+  where
+  @grd_phase phase=pending
+  @grd_original original∈OriginalXmlInfoset
+  @grd_pkg pkg∈XopPackage
+  then
+  @act_phase phase ≔ packaged
+  @act_made made ≔ TRUE
+  end
+
+end

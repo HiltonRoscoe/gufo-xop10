@@ -1,0 +1,27 @@
+machine CreatePackage /* Abstract machine for clause 3.1. Creation is enabled from an original infoset that contains no Include, and it ends with a package. The child-set replacement is another sentence. */
+
+sees XopCreate
+
+variables
+  phase /* Whether creation has produced the package. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event create /* Enabled while creation has not run, from an original infoset, and names the package it produces. */
+  any original pkg
+  where
+  @grd_phase phase=pending
+  @grd_original original∈OriginalXmlInfoset
+  @grd_pkg pkg∈XopPackage
+  then
+  @act_phase phase ≔ packaged
+  end
+
+end
