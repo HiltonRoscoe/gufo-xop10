@@ -37,6 +37,7 @@ ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class
+eventb/                        Camille text and the Event-B registry. Not imported
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1
