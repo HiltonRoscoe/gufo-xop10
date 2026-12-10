@@ -1,0 +1,86 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xop: <https://hiltonroscoe.com/ns/gufo/xop#> .
+
+# Creation of a XOP package. Not part of the reasoned ontology.
+# The packaging module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xop#create-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XOP 1.0 create-package Event-B coverage"@en ;
+    rdfs:comment "Sentences of eventb/create-package/. The development does not import the packaging module."@en .
+
+xop:EventB-create-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XopCreate.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pending before creation, packaged after. Phase is machine state for that pair. It is not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "create phase Event-B coverage"@en .
+
+xop:EventB-create-original a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:clauseNumber "tabnsprefixes" ;
+    ebcov:status "context" ;
+    ebcov:subject xop:OriginalXmlInfoset ;
+    ebcov:rodinComponent "XopCreate.buc" ;
+    ebcov:rodinElement "OriginalXmlInfoset" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#OriginalXmlInfoset; class: Transition; claim: creation takes an original infoset that contains no Include. The set is that class. The class already excludes an Include element, so the guard does not restate the complement and does not merge the original with the XOP infoset."@en ;
+    rdfs:label "original infoset carrier Event-B coverage"@en .
+
+xop:EventB-create-package a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:status "context" ;
+    ebcov:subject xop:XopPackage ;
+    ebcov:rodinComponent "XopCreate.buc" ;
+    ebcov:rodinElement "XopPackage" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopPackage; class: Transition; claim: creation names the package it produces. The set is that class. The package stays distinct from each infoset."@en ;
+    rdfs:label "package carrier Event-B coverage"@en .
+
+xop:EventB-create a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:clauseNumber "tabnsprefixes" ;
+    ebcov:status "machine" ;
+    ebcov:subject xop:XopPackage ;
+    ebcov:rodinComponent "CreatePackage.bum" ;
+    ebcov:rodinElement "create" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "original∈OriginalXmlInfoset" ;
+    ebcov:guard "pkg∈XopPackage" ;
+    ebcov:action "phase ≔ packaged" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopPackage; class: Transition; claim: phase=pending, with an original infoset and a package, before; phase=packaged after. Clause 3.1 creates a package from an original infoset. Section 2 disables that creation when the input contains an Include element, and the original-infoset guard is that condition. Replacing character children with an Include is another sentence."@en ;
+    rdfs:label "create event Event-B coverage"@en .
+
+xop:EventB-create-made a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xop:XopPackage ;
+    ebcov:rodinComponent "CreatePackage_made.bum" ;
+    ebcov:rodinElement "create" ;
+    ebcov:refines "create" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "original∈OriginalXmlInfoset" ;
+    ebcov:guard "pkg∈XopPackage" ;
+    ebcov:action "phase ≔ packaged" ;
+    ebcov:action "made ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopPackage; class: Transition; claim: phase=pending before; phase=packaged and made=TRUE after. The concrete event refines create and adds the flag. The package stays distinct from the original infoset."@en ;
+    rdfs:label "create refinement Event-B coverage"@en .
+
+xop:EventB-create-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xop:XopPackage ;
+    ebcov:rodinComponent "CreatePackage_made.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xop#XopPackage; class: Transition; claim: phase=packaged exactly when made=TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "create gluing invariant"@en .
+
+xop:EventB-create-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-creating-xop-packages" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CreatePackage_made.bum" ;
+    ebcov:rodinElement "made" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the flag records that creation has produced the package. It is machine state, not a second package class and not an information item."@en ;
+    rdfs:label "create flag Event-B coverage"@en .

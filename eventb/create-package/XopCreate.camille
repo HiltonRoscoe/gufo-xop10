@@ -1,0 +1,15 @@
+context XopCreate /* Shallow carriers for creating a XOP package. OriginalXmlInfoset is xop:OriginalXmlInfoset. XopPackage is xop:XopPackage. Phase is machine state for a package that has not been created and one that has. The packaging module does not import this file. */
+
+sets
+  OriginalXmlInfoset /* Individuals of xop:OriginalXmlInfoset. That class already excludes an Include element. */
+  XopPackage /* Individuals of xop:XopPackage. The package stays distinct from the infoset. */
+  Phase /* Pending or packaged. Not an OWL class. */
+
+constants
+  pending
+  packaged
+
+axioms
+  @phases partition(Phase,{pending},{packaged}) /* A package that has not been created is distinct from one that has. */
+
+end
